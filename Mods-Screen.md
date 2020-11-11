@@ -1,4 +1,3 @@
-# Mods Screen
 ![Mods screen](https://i.imgur.com/yyOmVM2.png)
 
 The Mods screen is the the single function of the mod. The screen displays a list of mods on the left side of the screen, and a description of the selected mod on the right side of the screen. Above the list of mods is a count of how many mods are listed at any given time, and above that is a search bar and filter options toggle button (see [Filtering](https://github.com/TerraformersMC/ModMenu/wiki/Mods-Screen#filtering)).
