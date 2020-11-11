@@ -43,12 +43,16 @@ A mod that uses the override unnecessarily (ie. when
 The Minecraft badge is only used on a mod with the mod id "minecraft"
 
 ## Parents
-Mod parenting is used to display a mod as a child of another one. This is meant to be used for mods divided into different modules. The following element in a fabric.mod.json will define the mod as a child of the mod 'flamingo':
+<img align="right" width="400" src="https://i.imgur.com/ZutCprf.png">
+
+Mod parenting is used to display a mod as a child of another one. This is meant to be used for mods divided into different modules. The following element in a fabric.mod.json will define the mod as a child of the mod 'flamingo': 
+
 ```json
 "custom": {
     "modmenu:parent": "flamingo"
 }
 ```
+
 **Do note, the parent mod id *must* be a real and loaded mod.**
 
 # Java API
