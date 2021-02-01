@@ -1,4 +1,4 @@
-#### Mod Menu is on maven at: https://maven.fabricmc.net/io/github/prospector/modmenu/
+#### Mod Menu is on maven at: https://maven.terraformersmc.com/releases/com/terraformersmc/modmenu/
 
 # JSON API
 Most of Mod Menu's configuration for your mod can be done purely in JSON in your fabric.mod.json.
@@ -21,26 +21,57 @@ The mod's authors are displayed [(as per the spec)](https://fabricmc.net/wiki/do
 ### Contact <img align="right" width="600" src="https://i.imgur.com/KznMVVD.png">
 The mod's "homepage" and "issues" contact links are linked to from the buttons on the right panel [(as per the spec)](https://fabricmc.net/wiki/documentation:fabric_mod_json_spec).
 
-## Badges 
-### Library badge <img align="right" height="100" src="https://i.imgur.com/J1n3w2c.png"> 
-To get a "Library" badge are defined as custom objects in your fabric.mod.json as such:
-```json
-"custom": {
-    "modmenu:api": true
-}
-```
-### Client <img align="right" height="100" src="https://i.imgur.com/Qrzz2JN.png"> 
-The Client badge is used for client-side only mods. This is detected using your mod's "environment" metadata.
+## Custom Mod Menu Metadata
+To use the custom Mod Menu metadata API, include a `modmenu` JSON object within the `custom` object in your `fabric.mod.json`.
 
-The client-side only badge can be manually overriden regardless of the mod's "environment" metadata with a custom object in your fabric.mod.json:
-```json
+Example: (everything here is explained below)
+
+```jsonld
 "custom": {
-    "modmenu:clientsideOnly": true
+    "modmenu": {
+        "links": {
+            "modmenu.discord": "https://discord.gg/jEGF5fb"
+        },
+        "badges": [ "library", "deprecated" ],
+        "parent": {
+            "id": "example-api",
+            "name": "Example API",
+            "description": "Modular example library",
+            "icon": "assets/example-api-module-v1/parent_icon.png",
+            "badges": [ "library" ]
+        }
+    }
 }
 ```
-A mod that uses the override unnecessarily (ie. when 
-### Minecraft <img align="right" height="100" src="https://i.imgur.com/s96ZvcQ.png"> 
-The Minecraft badge is only used on a mod with the mod id "minecraft"
+
+### Links
+The `links` object allows mod authors to add custom hyperlinks to the end of their description. If you specify a `sources` contact in the official `fabric.mod.json` metadata, this is listed in the links section.
+
+The way the `links` block works, is all of the keys are used as translation keys for the text of the link, and the value is the link that the user should be taken to upon clicking.
+
+**Make sure you include the translation for your link's key in your language files**
+
+You are welcome to use the `modmenu.discord` key that Mod Menu provides for you, but make sure to use ***your own namespace*** for any custom keys.
+
+### Badges
+There are two badges that you can give to your mod.
+- `library`
+    - The library badge is meant to be assigned to mods that should be transparent to the end user, unless they un-hide them.
+    - <img height="100" src="https://i.imgur.com/J1n3w2c.png">
+- `deprecated`
+    - The deprecated badge is meant to be assigned to mods that exist purely for legacy reasons, such as an old API module or such.
+    - <img height="100" src="https://i.imgur.com/3eGI1Ky.png">
+
+
+```json
+"custom": {
+    "modmenu": {
+        "badges": [ "library", "deprecated" ]
+    }
+}
+```
+
+There are more badges, such as the Client badge, but this is automatically determined by the environment defined in the official `fabric.mod.json` metadata. Only the ones above can be manually assigned in the `badges` array.
 
 ## Parents
 <img align="right" width="400" src="https://i.imgur.com/ZutCprf.png">
@@ -49,11 +80,52 @@ Mod parenting is used to display a mod as a child of another one. This is meant 
 
 ```json
 "custom": {
-    "modmenu:parent": "flamingo"
+    "modmenu": {
+        "parent": "flamingo"
+    }
 }
 ```
 
-**Do note, the parent mod id *must* be a real and loaded mod.**
+However, what if you want to group mods under a parent, but the parent isn't a real mod? You can do that too. In the example below, a mod is defining metadata for a parent. Make sure that this metadata is included in all of the children that use the fake/dummy parent.
+
+
+```json
+"custom": {
+    "modmenu": {
+        "parent": {
+            "id": "this-mod-isnt-real",
+            "name": "Fake Mod",
+            "description": "Do cool stuff with this fake mod",
+            "icon": "assets/real-mod/fake-mod-icon.png",
+            "badges": [ "library" ]
+        }
+    }
+}
+```
+
+Dummy parent mods only support the following metadata:
+- `id` (String)
+- `name` (String)
+- `description` (String)
+- `icon` (String)
+- `badges` (Array of Strings)
+
+## Translatable Descriptions and Summaries
+
+### Descriptions
+You can translate mod descriptions simply by providing a localization for the key: `modmenu.descriptionTranslation.<modid>`
+
+Example:
+
+In en_pt.json (Pirate Speak):
+```json
+"modmenu.descriptionTranslation.modmenu": "Menu o' mods ye installed matey!"
+```
+
+### Summaries
+You can also independently provide translations for just the summary of your mod. This is the part that is displayed in the list on the left side, as opposed to the description which is displayed in a scrollable panel on the right side. By default, the summary is the same as the description.
+
+Using a similar format to the descriptions, you can provide a localization of this key: `modmenu.summaryTranslation.<modid>`
 
 # Java API
 For other things, Mod Menu also has a Java API for mods to configure more advanced things. 
@@ -74,3 +146,16 @@ The intended use case for this is for mods to provide their own config screens. 
 Mods can provide Screen factories to provide a custom config screens to open with the config buttons for other mods as well. Implement the `getProvidedConfigScreenFactories` method in your API implementation for this.
 
 The intended use case for this is for a mod like Cloth Config to provide config screens for mods that use its API.
+
+## Static Helper Methods
+ModMenuApi also offers a few helper methods for mods that want to work with Mod Menu better.
+
+### Creating a Mods screen instance
+You can call this method to get an instance of the Mods screen:
+
+`Screen createModsScreen(Screen previous)`
+
+### Creating a Mods button Text
+You can call this method to get the Text that would be displayed on a Mod Menu Mods button:
+
+`Text createModsButtonText()`
