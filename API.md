@@ -147,6 +147,21 @@ Mods can provide Screen factories to provide a custom config screens to open wit
 
 The intended use case for this is for a mod like Cloth Config to provide config screens for mods that use its API.
 
+## Modpack Badges
+
+> **Note:** This API is new to Mod Menu 4.1.0 and later. Setting your dependency on Mod Menu to `>=4.1.0` is recommended when using this feature!
+
+Mods can give other mods the 'modpack' badge by implementing the `attachModpackBadges` method, such as through the following:
+
+```java
+@Override
+public void attachModpackBadges(Consumer<String> consumer) {
+	consumer.accept("modmenu"); // Indicates that 'modmenu' is part of the modpack
+}
+```
+
+Note that 'internal' mods such as Minecraft itself and the mod loader cannot be given the modpack badge, as they are not distributed within a typical modpack.
+
 ## Static Helper Methods
 ModMenuApi also offers a few helper methods for mods that want to work with Mod Menu better.
 
