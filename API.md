@@ -39,7 +39,8 @@ Example: (everything here is explained below)
             "description": "Modular example library",
             "icon": "assets/example-api-module-v1/parent_icon.png",
             "badges": [ "library" ]
-        }
+        },
+        "update_checker": false
     }
 }
 ```
@@ -109,6 +110,19 @@ Dummy parent mods only support the following metadata:
 - `description` (String)
 - `icon` (String)
 - `badges` (Array of Strings)
+
+## Update checker
+By default, Mod Menu's update checker will use the hash of your mod's jar to lookup the latest version on Modrinth. If it finds a matching project, it will check for the latest version that supports your mod loader and Minecraft version, and if it has a different hash from your existing file, it will prompt the user that there is an update available.
+
+You can disable the update checker by setting `update_checker` to false in your Mod Menu metadata as so:
+
+```json
+"custom": {
+    "modmenu": {
+        "update_checker": false
+    }
+}
+```
 
 ## Translatable Descriptions and Summaries
 
