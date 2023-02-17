@@ -124,7 +124,17 @@ You can disable the update checker by setting `update_checker` to false in your 
 }
 ```
 
-## Translatable Descriptions and Summaries
+## Translatable Metadata
+
+### Names
+You can translate mod names simply by providing a localization for the key: `modmenu.nameTranslation.<modid>`
+
+Example:
+
+In en_pt.json (Pirate Speak):
+```json
+"modmenu.nameTranslation.modmenu": "Menu o' mods!"
+```
 
 ### Descriptions
 You can translate mod descriptions simply by providing a localization for the key: `modmenu.descriptionTranslation.<modid>`
