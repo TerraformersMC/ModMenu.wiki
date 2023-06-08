@@ -40,7 +40,7 @@ Example: (everything here is explained below)
             "icon": "assets/example-api-module-v1/parent_icon.png",
             "badges": [ "library" ]
         },
-        "update_checker": false
+        "update_checker": true
     }
 }
 ```
