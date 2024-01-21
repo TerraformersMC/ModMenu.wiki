@@ -155,7 +155,7 @@ Using a similar format to the descriptions, you can provide a localization of th
 For other things, Mod Menu also has a Java API for mods to configure more advanced things. 
 
 To use the API, implement the ModMenuApi interface on a class and add that as an entry point of type "modmenu" in your fabric.mod.json as such:
-```
+```json
 "entrypoints": {
     "modmenu": [ "com.example.mod.ExampleModMenuApiImpl" ]
 }
