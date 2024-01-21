@@ -46,13 +46,13 @@ Example: (everything here is explained below)
 ```
 
 ### Links
-The `links` object allows mod authors to add custom hyperlinks to the end of their description. If you specify a `sources` contact in the official `fabric.mod.json` metadata, this is listed in the links section.
+The `links` object allows mod authors to add custom hyperlinks to the end of their description. If you specify a `sources` contact in the official `fabric.mod.json` metadata, it will also be included in the links section.
 
-The way the `links` block works, is all of the keys are used as translation keys for the text of the link, and the value is the link that the user should be taken to upon clicking.
+Any key in the `links` object will be included in the links section, with the key being used as a translation key. For example, `"modmenu.discord": "https://discord.gg/jEGF5fb"` will show a link with the text 'Discord' that will allow the user to navigate to `https://discord.gg/jEGF5fb` when clicked.
 
-**Make sure you include the translation for your link's key in your language files**
+Mod Menu provides several default translations that can be used for links. A full list can be seen [here](https://github.com/TerraformersMC/ModMenu/blob/main/src/main/resources/assets/modmenu/lang/en_us.json); all default link translation keys take the form `modmenu.<type>`.
 
-You are welcome to use the `modmenu.discord` key that Mod Menu provides for you, but make sure to use ***your own namespace*** for any custom keys.
+You can also provide your own translations if you would like to add custom links. Make sure to use ***your own namespace*** (as opposed to `modmenu`) for any custom keys.
 
 ### Badges
 There are two badges that you can give to your mod.
