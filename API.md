@@ -173,7 +173,8 @@ The intended use case for this is for a mod like Cloth Config to provide config 
 
 ## Modpack Badges
 
-> **Note:** This API is new to Mod Menu 4.1.0 and later. Setting your dependency on Mod Menu to `>=4.1.0` is recommended when using this feature!
+> [!NOTE]
+> This API is new to Mod Menu 4.1.0 and later. Setting your dependency on Mod Menu to `>=4.1.0` is recommended when using this feature!
 
 Mods can give other mods the 'modpack' badge by implementing the `attachModpackBadges` method, such as through the following:
 
