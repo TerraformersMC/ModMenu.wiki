@@ -1,7 +1,8 @@
 # Welcome to the Mod Menu wiki!
 Take a look at our following wiki pages, both for development and general information
 
-> Notice something missing? Give us a shout on our discord: https://discord.gg/jEGF5fb
+> [!TIP]
+> Notice something missing? Give us a shout on [our Discord server](https://discord.gg/jEGF5fb).
 
 ## Getting Started
 
