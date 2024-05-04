@@ -1,4 +1,27 @@
-#### Mod Menu is on maven at: https://maven.terraformersmc.com/releases/com/terraformersmc/modmenu/
+# Getting Started
+
+When setting up compatibility with Mod Menu, you'll most likely want to use it in your development environment. To do so, add the [Terraformers Maven repository](https://maven.terraformersmc.com/releases/com/terraformersmc/modmenu/) to your `build.gradle` and specify a dependency on Mod Menu:
+
+```gradle
+repositories {
+	maven {
+		name = "Terraformers"
+		url = "https://maven.terraformersmc.com/"
+	}
+}
+
+dependencies {
+	modImplementation("com.terraformersmc:modmenu:${project.modmenu_version}")
+}
+```
+
+You can add a line to your `gradle.properties` file to declare which version of Mod Menu you would like to use. You can get a version number from [Modrinth](https://modrinth.com/mod/modmenu/versions). For example, to use version 9.0.0, you can add:
+
+```properties
+modmenu_version=9.0.0
+```
+
+Once that setup has been done, you should be able to start the client, and if everything is working, you'll see the mods button on the title screen. Next, you can continue with adding metadata with the [JSON API](#json-api) or implementing support with the [Java API](#java-api).
 
 # JSON API
 Most of Mod Menu's configuration for your mod can be done purely in JSON in your fabric.mod.json.
