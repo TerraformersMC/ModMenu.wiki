@@ -73,7 +73,7 @@ The `links` object allows mod authors to add custom hyperlinks to the end of the
 
 Any key in the `links` object will be included in the links section, with the key being used as a translation key. For example, `"modmenu.discord": "https://discord.gg/jEGF5fb"` will show a link with the text 'Discord' that will allow the user to navigate to `https://discord.gg/jEGF5fb` when clicked.
 
-Mod Menu provides several default translations that can be used for links. A full list can be seen [here](https://github.com/TerraformersMC/ModMenu/blob/main/src/main/resources/assets/modmenu/lang/en_us.json); all default link translation keys take the form `modmenu.<type>`.
+Mod Menu provides several default translations that can be used for links. A full list can be seen [here](https://github.com/TerraformersMC/ModMenu/blob/-/src/main/resources/assets/modmenu/lang/en_us.json); all default link translation keys take the form `modmenu.<type>`.
 
 You can also provide your own translations if you would like to add custom links. Make sure to use ***your own namespace*** (as opposed to `modmenu`) for any custom keys.
 
